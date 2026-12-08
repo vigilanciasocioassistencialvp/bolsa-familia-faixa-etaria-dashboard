@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Pessoas beneficiárias do Bolsa Família por faixa etária — Vale do Paraíso/RO</title>
+<meta name="description" content="Pessoas beneficiárias do Programa Bolsa Família por faixa etária, a cada mês, de junho de 2017 a novembro de 2026. Os valores são o estoque de beneficiários no mês — não somar meses.">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eaf1f7; --surface:#fbfdff; --surface-deep:#d5e5f1;
+    --text:#0a2233; --dim:#51687c; --border:#b8cfdf;
+    --accent:#062a4a; --accent-deep:#062a4a; --accent-ink:#ffffff;
+    --hi:#8a7500; --hi-bg:#ffe600; --radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1c28; --surface:#16283a; --surface-deep:#23405c;
+      --text:#eaf2f8; --dim:#9db4c6; --border:#2c4a63;
+      --accent:#7fb3dd; --accent-deep:#a9cdea; --accent-ink:#ffffff;
+      --hi:#ffe600; --hi-bg:#ffe600;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
+  .font-display{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}
+  main{max-width:768px;margin:0 auto;padding:0 16px 40px}
+  @media (min-width:640px){main{padding:0 24px 48px}}
+  header{padding-top:24px}
+  .kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--hi)}
+  h1{font-size:30px;line-height:1.2;font-weight:600;margin-top:8px}
+  @media (min-width:640px){h1{font-size:36px}}
+  .lede{margin-top:8px;font-size:14px;color:var(--dim);max-width:62ch}
+  section.card{background:var(--surface);border-radius:var(--radius);padding:20px;margin-top:16px}
+  @media (min-width:640px){section.card{padding:24px}}
+  section.card h2{font-size:20px;font-weight:600}
+  section.card .sub{margin-top:4px;font-size:14px;color:var(--dim)}
+  .hero-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+  .hero-head h2{font-size:14px;font-weight:600;color:var(--dim)}
+  .hero-head h2 strong{color:var(--text)}
+  .hero-value{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 16px;margin-top:12px}
+  .hero-value .big{font-size:60px;line-height:1;font-weight:600;color:var(--accent-deep)}
+  .hero-value .cap{padding-bottom:6px;font-size:14px;color:var(--dim);max-width:26ch}
+  .hero-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--border);margin-top:20px;padding-top:16px}
+  .hero-split .lbl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+  .hero-split .num{font-size:30px;font-weight:600;margin-top:4px}
+  .hero-split .unit{font-size:12px;color:var(--dim)}
+  dl.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;border-top:1px solid var(--border);margin-top:20px;padding-top:16px}
+  @media (min-width:640px){dl.stats{grid-template-columns:repeat(4,1fr)}}
+  dl.stats dt{font-size:12px;color:var(--dim)}
+  dl.stats dd{margin-top:2px;font-size:14px;font-weight:600}
+  .note{margin-top:16px;font-size:12px;line-height:1.6;color:var(--dim)}
+  .filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:32px}
+  .filter .flabel{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-right:2px}
+  .chip{border:1px solid transparent;border-radius:999px;padding:8px 14px;min-height:36px;font-size:14px;font-weight:500;cursor:pointer;background:var(--surface);color:var(--accent-deep);font-family:inherit}
+  .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .chip:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+  .chart-wrap{margin-top:16px;position:relative}
+  svg.chart{display:block;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:12px;color:var(--dim)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .swatch{display:inline-block;width:14px;height:10px;border-radius:2px;flex:none}
+  .tooltip{position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;background:var(--text);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5;white-space:nowrap;z-index:5;transform:translate(-50%,calc(-100% - 10px))}
+  .tooltip b{font-size:13px}
+  .tooltip .tt-dim{opacity:.75}
+  .table-scroll{overflow-x:auto;margin-top:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+  thead th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rowhead{text-align:left;font-weight:500}
+  .rowhead .sub2,.cellsub{display:block;font-size:12px;font-weight:400;color:var(--dim)}
+  .strong{font-weight:600}
+  .gap-note{font-size:12px;font-style:italic;color:var(--dim)}
+  .bar-row{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .bar-row:last-child{border-bottom:0}
+  .bar-row .blbl{font-weight:500}
+  .bar-track{height:18px;background:var(--surface-deep);border-radius:4px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:4px}
+  .bar-row .bnum{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .bar-row .bnum .pct{display:block;font-size:11px;font-weight:400;color:var(--dim)}
+  @media (max-width:480px){table{font-size:13px}th,td{padding:7px 4px}.bar-row{grid-template-columns:92px 1fr 56px}}
+  footer{margin-top:24px;padding:0 4px;font-size:12px;line-height:1.7;color:var(--dim)}
+  footer a{color:var(--accent-deep);font-weight:500}
+  a{display:inline-block;padding:2px 0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Proteção Social Básica · Bolsa Família</p>
+    <h1 class="font-display">Pessoas beneficiárias do Bolsa Família por faixa etária</h1>
+    <p class="lede">Pessoas beneficiárias do Programa Bolsa Família por faixa etária, a cada mês, de junho de 2017 a novembro de 2026. Os valores são o estoque de beneficiários no mês — não somar meses.</p>
+  </header>
+
+  <section class="card" aria-labelledby="hero-title">
+    <div class="hero-head">
+      <h2 id="hero-title">Último mês com dados · <strong>novembro de 2026</strong></h2>
+    </div>
+    <div class="hero-value">
+      <span class="big font-display">1.317</span>
+      <span class="cap">pessoas no mês — total do indicador</span>
+    </div>
+    <div class="hero-split">
+<div><p class="lbl"><span class="dot" style="background:#104f7d"></span>7 a 15</p><p class="num font-display">268</p><p class="unit">20.3% do total no mês</p></div>
+<div><p class="lbl"><span class="dot" style="background:#2282c2"></span>25 a 34</p><p class="num font-display">219</p><p class="unit">16.6% do total no mês</p></div>
+    </div>
+    <dl class="stats">
+      <div><dt>Média mensal</dt><dd>1.666,9</dd></div>
+      <div><dt>Maior mês</dt><dd>2.026 · jan/2022</dd></div>
+      <div><dt>Menor mês</dt><dd>0 · mai/2025</dd></div>
+      <div><dt>Meses com dados</dt><dd>114</dd></div>
+    </dl>
+    <p class="note">Série de junho de 2017 a novembro de 2026. Em nov/2020 a fonte só publicou as faixas de 0 a 3 e de 4 a 6 anos (o resto zerado), total 294; em mai/2025 publicou zero em todas as faixas, total 0. Por decisão de Alex em 08/12/2026, esses dois meses aparecem com os valores como estão na fonte — nunca tratados como sem registro.</p>
+  </section>
+
+  <div class="filter" role="group" aria-label="Filtrar por ano">
+    <span class="flabel">Ver período:</span>
+    <button type="button" class="chip" data-year="all" aria-pressed="true">Série completa</button><button type="button" class="chip" data-year="2017" aria-pressed="false">2017</button><button type="button" class="chip" data-year="2018" aria-pressed="false">2018</button><button type="button" class="chip" data-year="2019" aria-pressed="false">2019</button><button type="button" class="chip" data-year="2020" aria-pressed="false">2020</button><button type="button" class="chip" data-year="2021" aria-pressed="false">2021</button><button type="button" class="chip" data-year="2022" aria-pressed="false">2022</button><button type="button" class="chip" data-year="2023" aria-pressed="false">2023</button><button type="button" class="chip" data-year="2024" aria-pressed="false">2024</button><button type="button" class="chip" data-year="2025" aria-pressed="false">2025</button><button type="button" class="chip" data-year="2026" aria-pressed="false">2026</button>
+  </div>
+
+  <section class="card" aria-labelledby="chart1-title">
+    <h2 class="font-display" id="chart1-title">Total por mês</h2>
+    <p class="sub" id="chart1-note"></p>
+    <div class="chart-wrap">
+      <div id="chart1"></div>
+      <div class="tooltip" id="tip1" role="status"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="dist-title">
+    <h2 class="font-display" id="dist-title">Como o total se divide em novembro de 2026</h2>
+    <p class="sub">Distribuição do último mês com dados, por categoria.</p>
+    <div style="margin-top:12px">
+<div class="bar-row"><span class="blbl">0 a 3</span><span class="bar-track"><span class="bar-fill" style="display:block;width:45.1%;background:#062a4a"></span></span><span class="bnum">121<span class="pct">9.2%</span></span></div>
+<div class="bar-row"><span class="blbl">4 a 6</span><span class="bar-track"><span class="bar-fill" style="display:block;width:44.4%;background:#0b4066"></span></span><span class="bnum">119<span class="pct">9.0%</span></span></div>
+<div class="bar-row"><span class="blbl">7 a 15</span><span class="bar-track"><span class="bar-fill" style="display:block;width:100.0%;background:#104f7d"></span></span><span class="bnum">268<span class="pct">20.3%</span></span></div>
+<div class="bar-row"><span class="blbl">16 a 17</span><span class="bar-track"><span class="bar-fill" style="display:block;width:15.3%;background:#155f95"></span></span><span class="bnum">41<span class="pct">3.1%</span></span></div>
+<div class="bar-row"><span class="blbl">18 a 24</span><span class="bar-track"><span class="bar-fill" style="display:block;width:48.9%;background:#1b70ad"></span></span><span class="bnum">131<span class="pct">9.9%</span></span></div>
+<div class="bar-row"><span class="blbl">25 a 34</span><span class="bar-track"><span class="bar-fill" style="display:block;width:81.7%;background:#2282c2"></span></span><span class="bnum">219<span class="pct">16.6%</span></span></div>
+<div class="bar-row"><span class="blbl">35 a 39</span><span class="bar-track"><span class="bar-fill" style="display:block;width:44.0%;background:#3594cf"></span></span><span class="bnum">118<span class="pct">9.0%</span></span></div>
+<div class="bar-row"><span class="blbl">40 a 44</span><span class="bar-track"><span class="bar-fill" style="display:block;width:37.7%;background:#5aa7d8"></span></span><span class="bnum">101<span class="pct">7.7%</span></span></div>
+<div class="bar-row"><span class="blbl">45 a 49</span><span class="bar-track"><span class="bar-fill" style="display:block;width:32.1%;background:#83bce1"></span></span><span class="bnum">86<span class="pct">6.5%</span></span></div>
+<div class="bar-row"><span class="blbl">50 a 54</span><span class="bar-track"><span class="bar-fill" style="display:block;width:23.5%;background:#a9cdea"></span></span><span class="bnum">63<span class="pct">4.8%</span></span></div>
+<div class="bar-row"><span class="blbl">55 a 59</span><span class="bar-track"><span class="bar-fill" style="display:block;width:11.2%;background:#ffe600"></span></span><span class="bnum">30<span class="pct">2.3%</span></span></div>
+<div class="bar-row"><span class="blbl">60 a 64</span><span class="bar-track"><span class="bar-fill" style="display:block;width:6.7%;background:#cfdfec"></span></span><span class="bnum">18<span class="pct">1.4%</span></span></div>
+<div class="bar-row"><span class="blbl">65+</span><span class="bar-track"><span class="bar-fill" style="display:block;width:0.7%;background:#7fa8c4"></span></span><span class="bnum">2<span class="pct">0.2%</span></span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="annual-title">
+    <h2 class="font-display" id="annual-title">Resumo por ano</h2>
+    <p class="sub">Médias mensais de cada ano, calculadas sobre os meses com registro na fonte.</p>
+    <div class="table-scroll" style="margin-top:0">
+    <table>
+      <thead><tr><th scope="col">Ano</th><th scope="col" class="num">Média/mês</th><th scope="col" class="num">Maior mês</th><th scope="col" class="num">Menor mês</th></tr></thead>
+      <tbody id="annual-body"></tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="monthly-title">
+    <h2 class="font-display" id="monthly-title">Detalhamento mês a mês</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Mês</th><th scope="col" class="num">0 a 3</th><th scope="col" class="num">4 a 6</th><th scope="col" class="num">7 a 15</th><th scope="col" class="num">16 a 17</th><th scope="col" class="num">18 a 24</th><th scope="col" class="num">25 a 34</th><th scope="col" class="num">35 a 39</th><th scope="col" class="num">40 a 44</th><th scope="col" class="num">45 a 49</th><th scope="col" class="num">50 a 54</th><th scope="col" class="num">55 a 59</th><th scope="col" class="num">60 a 64</th><th scope="col" class="num">65+</th><th scope="col" class="num">Total</th></tr></thead>
+      <tbody id="monthly-body"></tbody>
+    </table>
+    </div>
+    <p class="note">Meses sem registro na fonte não aparecem na linha do tempo; valores em branco nunca foram tratados como zero.</p>
+  </section>
+
+  <footer>
+    <p>Fonte: Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS) — VisData, indicador “Pessoas beneficiárias do Programa Bolsa Família, por faixa etária”, Vale do Paraíso/RO (código IBGE 110180). Dados consultados em 08/12/2026. <a href="https://visdata.mds.gov.br/vis/data3/v.php?q[]=oNOclsLerpibuKep3bV%2Bg2lh05Kv2rmg2a19ZXN1ZW%2BmaX6JaV2Jl2CbbWCNrMmvXaukm%2BWewLGcVZfSp86co7%2FhrGWbrq2Z3q2uwKCOtpGS3aKrzNp%2BYGxxVWWZnLyvo5LKxJiSfaTR36yknq6Ua9ifxa2cobjTnMucY7zusqyrp2dmqWJuy3KTuM2mz3iZvufAmXeDm5vlrLKJcqDMzlblXpbM3LmZr6uaYrmqwbKWnbnHkpucmdXasqidup6b2GqswZylxsBklm1cfaZtl6upoZ%2FsnLJ2d57LxZLan5m8rKyatKeartqrtq%2BWXrbUmOKsko%2BnfV1dxXCg2qXAs3KTuM2mz3huw9y5p6GDcK3upnDJWJDGwp%2FPsJbCo42lsKyamembs61ojL3Zks%2BxlM%2FkrpNup6if8aisf2NdgIFeiqCivueyp5%2BtXXrqrbGzlp25x5KbnJnV2rKonbqem9hrrMGcpcbAZZZtXH74iJqdtKiftJ%2BuuqqSkpyZy6mmwraIp7G1WLWanLyvo5LKxJiSfaTR37KTrKqbmaqYs8aWksvCpdOekpDawJm0t5RrpWl2bmJNutCU1qKmwOB1dK28mZ%2FYqa%2B0ll62x6vJoqe%2B7baVm3uUrd6xvK1pWYeKVOd4mb7nwJl3rpam7J6IiZ2Ow9SYpXim0uhwr12rpJvlnsCxnFWX0qfOopLN3bOTbaebstiewa%2BplrjAZ8mwmNXqrGVoeF5apFmwvZiZvNSWz2Vzzu%2BxmZu4l6DYaqy0r4y81ZTcppS8r6ynocCkmatlfXdYqpLHlNawmJjhrqCvrXB135q5wZxoktSo12Cuft68laitqJ3eYY2%2Fq5G8wKPMo5KO2rOsm62pm%2Buirq1sjMrGq9mcZImrdlRnaJip2qWywZqSf6Gk3qGYvOuvmpt5lKDxmLLCmJ%2FAwpKfnKbC87yTbnRlY5q2iLSYmcrGbtCen9DgiG%2BiqaGt3nSIwayaetxUzayUyeDAl6FwdavtnbKtp4%2B9wGTJo6u84MGVrrGWma%2BYwLOvnLaSX5pmU4ibsKOdtJqt3J51jqihu8aS2p%2BZvKysmrSnmq7aq7avlmO21JjirJKPp31dXcVwoNqlwLNyk7jNps94bsPcuaehg3Ct7qZwyViQxsKfz7CWwpt1dK28mZ%2FYqa%2B0ll62x6vJoqe%2B7baVm3%2BUrd6xvK1oWYeKU5VdlszcuZmvq5piuarBspyMx8OZyW6Sw%2FOsmbCpp6PamIStqpLP0JKcaWOGnMpvoqmhrd50s6%2BjoLycbtCen9DgiG%2BvvaJd9FqwvZiZvNSWz2Vzzu%2BxmZu4l6DYaqy0r4y81ZTcppS8s6ynocCkmaplfXdXWHfEosupmNDeslx8uame3pi9sJ2MiMCZ4pyY0dy%2FnZ2nbZnsnsW9ll%2BDkVyLum7D3LmnoYObm%2BWssolyk7jNps94btDwule3aZip2qWywZqSd4lz27GXwtq9lqKnZpnfsayzq47JypTJdpLQ4MWjm3lhaqJZeG6anLjNmN2gmIW7vqigrZSq25%2Bsf5aTz8CY3p6lxtysbZu7mrLomH96Z1Z43m7Qnp%2FQ4IianbSon7R0s6%2BjoLycbt2yoID2bperqaGf7Jyydneey8WYya2Vw9p%2Bk6LAlJ%2Ftmr%2B3mIyIkZLdoqvM2n5gbHFVZZmcvK%2BjksrEmJJ9pNHfspOsqpuZqpizxpaSy8Kl056Sjqusp6HApJmrZX13WKqSx5TWsJiY4a6gr61wdd%2BaucGcaJLUqNdgrn7evJWoraid3mGNv6uRvMCjzKOSjtqzrJutqZvroq6taF621JjirJKOp31dXHNVneiaubOqkLyJc9uxl8LavZaip2aZ37Gss6uOycqUyW5kvO6yrKunZ2apYm7LcpO4zabPeJm%2B58CZd4Obm%2BWssolyoMzOVuVelszcuZmvq5piuarBspyMx8OZyW6Sw%2FOsmbCpp6PamH6AlqC82aLJbl%2BNpG1fXKukm%2BWewLGcVZfSp86iks3ds5Ntp5uy2J7Br6mWuMBknJymwvO8k250ZWOatoi0mJnKxm7Qnp%2FQ4Ihvoqmhrd50iMGsmtOxmN2wor7ubZihaGVa2lmAbpibxtRTzKKhwuG2l6UL1qzimsBum5x3sXWwYIPC7sCjnbtVnt5ZgW6YTY2BlNispn3dsqKhrp6d4vzuwKCOyoGX2V2Dn8FwhKG7qKnarG2ynE2OgZSKbmh93Lujr2iXn%2Bees7ealhoCpdOepn3fvFSMintdyZ7AwaaOyoGXz11kk5uuVG1%2FVZvnqMBumZLFxpnToJwgHL%2BdnbtVnuhZnZB9UKfGpt2slNCbsZlceW1a2ll%2FgleOxdCmip%2BYy%2BCznZ%2Bx%2BNvroq7BV5HGgYOsg1at4MCnq6moWt2ebYBsTbiBZp5dlMvqwFSeraOf36Kwt%2FrOycqU3V2XzJuddoJrhZ%2FsrLyvqk27xlOdclO%2Bm4BtXKmjqexZr7Olkr3KltMA1M%2FkrqdcrKRayXuTcYeSytSiy7BTweBtaGxollqtbW2vpZzKgZXPq5jD5LCd%2F%2Bmno9qsbbKmTaejeY2NmNDuvJWvaJmfmW2CbphNi5pTy6ui0Juvmaqtm6PcohDvqZa41FPOrFOtvZNXjK2oreiawG6bkneWY4qeU5KvbZWqt6ha2567s52Wusr2C6%2Bcvu5tmKtohXy%2FXJ2zqqDGwqaKoZh9sIJUnWhqc5mau72qTbnGoc%2BjnMDkENWusZatmZ28bodvnYSDz7CmzNzAVKCtVXCpWa5ubWF3wqHZsFO%2F4LuZorGYozzav7eYoHfFooqNdaOenZmvu6Sb7FmusaCauIGXz11pkZuuoqu7VZzep7K0oJDAJNTcppTQm7GjXJh3gPWpiMqzqYmRZKFqY5KofWWQeGV0qWmHfmeHkg%3D%3D&ag=m&codigo=110180">Ver o painel original no VisData</a> Versão pública do Observatório Socioassistencial de Vale do Paraíso/RO.</p>
+  </footer>
+</main>
+<script>
+
+"use strict";
+var DATA = [["2017-06", 149, 136, 444, 104, 217, 326, 206, 117, 98, 71, 54, 13, 2, 1937], ["2017-07", 146, 124, 417, 97, 200, 307, 189, 109, 89, 68, 50, 12, 2, 1810], ["2017-08", 151, 126, 428, 99, 205, 314, 189, 112, 90, 67, 50, 11, 2, 1844], ["2017-09", 148, 121, 414, 95, 196, 293, 183, 111, 89, 65, 47, 10, 3, 1775], ["2017-10", 155, 125, 415, 96, 200, 302, 183, 110, 89, 64, 48, 11, 3, 1801], ["2017-11", 150, 129, 401, 91, 188, 293, 170, 107, 84, 65, 47, 10, 4, 1739], ["2017-12", 150, 133, 406, 90, 194, 296, 172, 109, 84, 66, 47, 10, 5, 1762], ["2018-01", 150, 132, 407, 91, 189, 297, 172, 109, 82, 66, 46, 10, 4, 1755], ["2018-06", 161, 135, 414, 88, 199, 297, 173, 123, 83, 67, 41, 19, 4, 1804], ["2018-02", 147, 127, 402, 88, 206, 286, 174, 125, 87, 73, 47, 16, 3, 1781], ["2018-04", 149, 124, 391, 88, 183, 284, 166, 117, 83, 68, 41, 17, 3, 1714], ["2018-11", 154, 131, 399, 86, 195, 287, 163, 117, 82, 62, 40, 19, 4, 1739], ["2018-08", 159, 135, 416, 89, 198, 296, 174, 122, 84, 67, 39, 20, 4, 1803], ["2018-07", 159, 136, 417, 90, 199, 295, 175, 122, 85, 67, 39, 20, 4, 1808], ["2018-09", 149, 135, 408, 89, 188, 288, 168, 115, 81, 61, 39, 19, 4, 1744], ["2018-12", 155, 127, 378, 84, 191, 271, 163, 113, 80, 63, 39, 18, 6, 1688], ["2018-03", 149, 131, 407, 90, 200, 291, 178, 124, 88, 74, 47, 19, 3, 1801], ["2019-01", 154, 127, 365, 76, 184, 280, 151, 111, 72, 55, 40, 15, 4, 1634], ["2018-10", 149, 133, 410, 90, 193, 288, 169, 116, 84, 63, 38, 19, 4, 1756], ["2018-05", 154, 129, 399, 88, 186, 287, 168, 116, 82, 69, 42, 18, 4, 1742], ["2019-08", 164, 121, 343, 80, 182, 274, 159, 116, 78, 65, 39, 20, 2, 1643], ["2019-06", 169, 128, 352, 82, 192, 285, 161, 122, 79, 65, 38, 22, 4, 1699], ["2019-11", 156, 121, 330, 73, 170, 264, 147, 115, 74, 59, 34, 16, 2, 1561], ["2019-09", 163, 122, 335, 76, 178, 269, 153, 113, 78, 61, 37, 18, 3, 1606], ["2019-12", 152, 119, 328, 72, 167, 261, 146, 114, 72, 56, 35, 15, 2, 1539], ["2019-04", 170, 130, 368, 79, 196, 291, 165, 124, 82, 67, 40, 24, 5, 1741], ["2019-07", 164, 123, 348, 80, 185, 277, 161, 120, 79, 65, 38, 20, 2, 1662], ["2019-05", 170, 131, 366, 80, 194, 292, 166, 122, 82, 66, 40, 24, 5, 1738], ["2019-03", 166, 131, 374, 78, 192, 295, 164, 122, 81, 65, 41, 24, 5, 1738], ["2019-02", 156, 129, 361, 75, 187, 286, 156, 119, 76, 60, 42, 21, 5, 1673], ["2020-01", 175, 138, 371, 79, 184, 295, 167, 119, 82, 61, 40, 19, 3, 1733], ["2019-10", 162, 120, 337, 74, 176, 268, 151, 113, 76, 61, 37, 18, 3, 1596], ["2021-01", 143, 141, 375, 70, 195, 278, 172, 130, 83, 73, 38, 17, 4, 1719], ["2020-04", 172, 146, 376, 81, 190, 301, 172, 120, 83, 68, 38, 18, 4, 1769], ["2020-03", 175, 148, 377, 80, 186, 303, 170, 122, 81, 65, 39, 18, 4, 1768], ["2020-02", 167, 143, 364, 77, 183, 294, 163, 121, 83, 63, 39, 20, 3, 1720], ["2020-06", 165, 145, 379, 81, 192, 296, 173, 122, 82, 68, 39, 18, 4, 1764], ["2020-08", 162, 140, 376, 84, 191, 295, 172, 123, 85, 69, 37, 18, 4, 1756], ["2020-05", 170, 147, 377, 82, 192, 299, 173, 120, 82, 69, 39, 18, 4, 1772], ["2020-11", 152, 142, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 294], ["2020-07", 163, 143, 378, 81, 191, 296, 171, 123, 84, 68, 37, 19, 3, 1757], ["2020-12", 146, 141, 373, 72, 197, 281, 170, 132, 83, 72, 37, 16, 5, 1725], ["2020-09", 160, 140, 379, 81, 193, 294, 169, 125, 86, 69, 37, 18, 4, 1755], ["2020-10", 156, 140, 380, 80, 194, 293, 167, 127, 85, 72, 36, 17, 4, 1751], ["2021-04", 166, 140, 391, 86, 246, 305, 183, 139, 95, 84, 44, 22, 6, 1907], ["2022-01", 169, 148, 399, 85, 276, 334, 182, 154, 107, 82, 59, 23, 8, 2026], ["2021-03", 168, 140, 390, 87, 238, 304, 182, 139, 95, 84, 44, 21, 6, 1898], ["2021-08", 154, 142, 392, 83, 237, 304, 171, 139, 102, 80, 44, 23, 6, 1877], ["2021-02", 165, 138, 391, 83, 236, 310, 176, 137, 95, 84, 43, 20, 6, 1884], ["2021-05", 162, 143, 390, 88, 241, 306, 181, 139, 97, 83, 44, 24, 6, 1904], ["2021-11", 151, 139, 381, 68, 230, 296, 169, 132, 98, 77, 44, 23, 5, 1813], ["2021-10", 148, 143, 388, 77, 237, 292, 176, 135, 102, 80, 47, 23, 6, 1854], ["2021-07", 156, 143, 383, 87, 238, 301, 170, 143, 101, 79, 44, 23, 7, 1875], ["2021-12", 148, 141, 381, 72, 235, 298, 167, 139, 95, 75, 48, 19, 6, 1824], ["2021-09", 150, 142, 389, 77, 239, 295, 176, 135, 100, 82, 45, 23, 6, 1859], ["2021-06", 159, 144, 388, 86, 241, 304, 177, 140, 100, 82, 43, 25, 6, 1895], ["2023-01", 166, 156, 354, 70, 233, 334, 161, 152, 99, 83, 56, 22, 4, 1890], ["2022-02", 165, 150, 390, 84, 270, 328, 185, 153, 99, 81, 59, 23, 8, 1995], ["2022-04", 165, 155, 389, 82, 269, 322, 184, 156, 101, 79, 64, 23, 8, 1997], ["2022-10", 171, 156, 358, 86, 259, 336, 165, 164, 103, 90, 61, 22, 5, 1976], ["2022-12", 172, 158, 354, 75, 247, 333, 165, 154, 99, 86, 55, 20, 3, 1921], ["2022-08", 180, 159, 363, 84, 262, 337, 162, 162, 104, 86, 55, 23, 4, 1981], ["2022-07", 178, 156, 368, 89, 260, 324, 171, 160, 104, 83, 57, 22, 5, 1977], ["2022-05", 165, 157, 388, 79, 265, 326, 184, 156, 100, 80, 57, 23, 8, 1988], ["2022-09", 175, 154, 364, 87, 257, 341, 166, 166, 103, 90, 60, 23, 6, 1992], ["2022-03", 164, 155, 388, 82, 268, 327, 186, 150, 105, 75, 64, 23, 7, 1994], ["2022-06", 175, 155, 381, 83, 259, 327, 177, 158, 104, 80, 56, 23, 6, 1984], ["2022-11", 177, 155, 360, 83, 259, 339, 164, 162, 102, 89, 63, 21, 6, 1980], ["2023-02", 172, 153, 356, 68, 230, 336, 157, 153, 100, 82, 56, 23, 4, 1890], ["2023-05", 172, 138, 347, 61, 191, 309, 146, 139, 89, 58, 37, 15, 2, 1704], ["2023-06", 172, 140, 344, 58, 195, 309, 139, 140, 87, 58, 41, 14, 2, 1699], ["2023-09", 175, 144, 343, 62, 204, 308, 131, 146, 93, 72, 46, 16, 3, 1743], ["2023-12", 180, 143, 324, 58, 205, 293, 132, 140, 92, 76, 40, 19, 3, 1705], ["2024-01", 181, 140, 320, 54, 206, 293, 136, 139, 93, 75, 44, 18, 3, 1702], ["2023-04", 170, 140, 352, 57, 214, 323, 151, 145, 99, 71, 45, 19, 3, 1789], ["2023-10", 184, 145, 339, 60, 205, 314, 131, 145, 92, 72, 43, 21, 3, 1754], ["2023-08", 179, 141, 344, 59, 210, 308, 131, 144, 92, 68, 43, 15, 2, 1736], ["2023-07", 179, 139, 352, 62, 206, 311, 139, 145, 90, 70, 43, 15, 2, 1753], ["2023-03", 167, 142, 353, 63, 222, 324, 151, 148, 99, 73, 53, 18, 3, 1816], ["2023-11", 183, 142, 335, 60, 203, 304, 134, 143, 94, 77, 44, 20, 3, 1742], ["2024-02", 182, 136, 306, 54, 200, 282, 131, 135, 93, 70, 43, 20, 3, 1655], ["2024-05", 183, 128, 309, 50, 187, 280, 132, 137, 89, 63, 48, 19, 3, 1628], ["2024-03", 184, 131, 311, 54, 198, 282, 134, 133, 93, 64, 45, 19, 3, 1651], ["2024-07", 167, 125, 308, 48, 174, 263, 132, 135, 89, 61, 47, 20, 3, 1572], ["2024-04", 185, 128, 313, 50, 191, 286, 133, 135, 90, 63, 47, 19, 3, 1643], ["2024-09", 163, 120, 306, 46, 162, 262, 127, 130, 90, 62, 50, 20, 2, 1540], ["2024-10", 163, 125, 302, 49, 168, 267, 125, 131, 93, 62, 50, 19, 2, 1556], ["2024-12", 163, 124, 302, 50, 165, 270, 123, 129, 94, 63, 50, 19, 3, 1555], ["2025-01", 158, 126, 301, 50, 166, 270, 119, 128, 94, 64, 51, 17, 3, 1547], ["2024-08", 164, 120, 305, 50, 166, 260, 131, 135, 90, 61, 48, 20, 2, 1552], ["2024-11", 162, 130, 305, 50, 166, 270, 126, 127, 91, 64, 51, 18, 2, 1562], ["2024-06", 174, 130, 307, 52, 178, 277, 133, 138, 91, 64, 46, 21, 3, 1614], ["2026-01", 133, 113, 280, 44, 136, 222, 111, 109, 96, 63, 43, 19, 1, 1370], ["2025-06", 140, 105, 281, 54, 140, 255, 106, 110, 88, 59, 48, 17, 2, 1405], ["2025-05", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ["2025-09", 141, 108, 281, 52, 145, 238, 113, 104, 92, 63, 44, 17, 1, 1399], ["2025-10", 139, 101, 274, 45, 141, 224, 108, 102, 91, 60, 46, 16, 1, 1348], ["2025-11", 133, 104, 273, 41, 138, 218, 109, 100, 94, 60, 44, 18, 1, 1333], ["2025-03", 156, 120, 300, 54, 163, 263, 117, 125, 93, 64, 50, 16, 3, 1524], ["2025-08", 141, 105, 278, 55, 137, 243, 113, 105, 90, 62, 47, 16, 1, 1393], ["2025-04", 151, 121, 293, 54, 158, 261, 116, 122, 92, 62, 50, 17, 3, 1500], ["2025-07", 140, 105, 278, 55, 137, 243, 111, 107, 90, 59, 47, 17, 1, 1390], ["2025-12", 136, 112, 281, 42, 141, 222, 112, 110, 100, 61, 44, 19, 1, 1381], ["2025-02", 156, 123, 298, 51, 167, 269, 117, 122, 95, 65, 52, 18, 3, 1536], ["2026-02", 127, 107, 270, 44, 128, 211, 105, 102, 88, 63, 38, 16, 1, 1300], ["2026-03", 137, 110, 280, 41, 138, 228, 110, 105, 86, 63, 37, 16, 1, 1352], ["2026-04", 132, 111, 277, 40, 142, 225, 107, 105, 89, 63, 34, 17, 0, 1342], ["2026-05", 131, 109, 273, 40, 136, 221, 107, 103, 85, 63, 31, 16, 0, 1315], ["2026-06", 118, 114, 276, 40, 135, 221, 107, 104, 83, 62, 31, 18, 1, 1310], ["2026-07", 119, 114, 269, 41, 132, 214, 112, 99, 85, 58, 32, 17, 1, 1293], ["2026-08", 119, 110, 267, 44, 132, 213, 115, 97, 84, 60, 31, 14, 1, 1287], ["2026-09", 121, 114, 268, 44, 126, 219, 112, 101, 84, 58, 33, 15, 1, 1296], ["2026-10", 120, 119, 269, 42, 130, 227, 115, 102, 87, 63, 31, 17, 2, 1324], ["2026-11", 121, 119, 268, 41, 131, 219, 118, 101, 86, 63, 30, 18, 2, 1317]];
+var CATS = ["0 a 3", "4 a 6", "7 a 15", "16 a 17", "18 a 24", "25 a 34", "35 a 39", "40 a 44", "45 a 49", "50 a 54", "55 a 59", "60 a 64", "65+"];
+var BAR_COLORS = ["#062a4a", "#0b4066", "#104f7d", "#155f95", "#1b70ad", "#2282c2", "#3594cf", "#5aa7d8", "#83bce1", "#a9cdea", "#ffe600", "#cfdfec", "#7fa8c4"];
+var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var MESES_ABREV = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function parts(ref){ var p = ref.split("-"); return { y: +p[0], m: +p[1] }; }
+function fullLabel(ref){ var p = parts(ref); return MESES[p.m-1] + " de " + p.y; }
+function shortLabel(ref){ var p = parts(ref); return MESES_ABREV[p.m-1] + "/" + p.y; }
+function fmtNum(v){ return v.toLocaleString("pt-BR"); }
+function fmtMedia(v){ return v.toLocaleString("pt-BR",{minimumFractionDigits:1, maximumFractionDigits:1}); }
+function totalOf(d){ return d[d.length-1]; }
+var css = getComputedStyle(document.documentElement);
+function col(name){ return css.getPropertyValue(name).trim(); }
+var currentYear = "all";
+function filtered(){
+  if (currentYear === "all") return DATA;
+  return DATA.filter(function(d){ return d[0].slice(0,4) === currentYear; });
+}
+function renderChart1(){
+  var pts = filtered();
+  var W = 720, H = 300, L = 46, R = 10, T = 26, B = 46;
+  var iw = W - L - R, ih = H - T - B;
+  var maxV = 0;
+  pts.forEach(function(d){ var t = totalOf(d); if (t !== null && t > maxV) maxV = t; });
+  var yMax = Math.ceil(maxV / 500) * 500 || 500;
+  var n = pts.length;
+  var x = function(i){ return n === 1 ? L + iw/2 : L + (iw * i) / (n - 1); };
+  var y = function(v){ return T + ih - (v / yMax) * ih; };
+  var s = "";
+  var stepG = yMax / 5;
+  for (var g = 0; g <= yMax; g += stepG){
+    var gy = y(g);
+    s += '<line x1="'+L+'" y1="'+gy+'" x2="'+(W-R)+'" y2="'+gy+'" stroke="'+col("--border")+'" stroke-width="1"/>';
+    s += '<text x="'+(L-6)+'" y="'+(gy+3.5)+'" text-anchor="end" font-size="11" fill="'+col("--dim")+'">'+fmtNum(g)+'</text>';
+  }
+  var segs = [], cur = [];
+  pts.forEach(function(d,i){ if (totalOf(d) === null){ if (cur.length) segs.push(cur); cur = []; } else cur.push(i); });
+  if (cur.length) segs.push(cur);
+  segs.forEach(function(seg){
+    if (seg.length < 2) return;
+    var line = seg.map(function(i){ return x(i).toFixed(1)+","+y(totalOf(pts[i])).toFixed(1); }).join(" ");
+    var area = x(seg[0]).toFixed(1)+","+y(0)+" " + line + " " + x(seg[seg.length-1]).toFixed(1)+","+y(0);
+    s += '<polygon points="'+area+'" fill="'+col("--accent")+'" opacity="0.25"/>';
+    s += '<polyline points="'+line+'" fill="none" stroke="'+col("--accent-deep")+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  });
+  var peak = null;
+  pts.forEach(function(d,i){ if (totalOf(d) !== null && (peak === null || totalOf(d) > totalOf(pts[peak]))) peak = i; });
+  if (peak !== null){
+    var px = x(peak), py = y(totalOf(pts[peak]));
+    var anchor = px > W - 110 ? "end" : (px < 110 ? "start" : "middle");
+    s += '<circle cx="'+px+'" cy="'+py+'" r="5" fill="'+col("--hi")+'" stroke="'+col("--surface")+'" stroke-width="2"/>';
+    s += '<text x="'+px+'" y="'+(py-12)+'" text-anchor="'+anchor+'" font-size="11.5" font-weight="700" fill="'+col("--hi")+'">Pico: '+fmtNum(totalOf(pts[peak]))+'</text>';
+  }
+  pts.forEach(function(d,i){
+    s += '<circle class="hit1" data-i="'+i+'" cx="'+x(i)+'" cy="'+(totalOf(d)===null? T+ih/2 : y(totalOf(d)))+'" r="'+Math.max(7, iw/Math.max(n,1)/2)+'" fill="transparent"/>';
+  });
+  s += '<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="'+col("--border")+'"/>';
+  var step = n > 24 ? 6 : 1;
+  pts.forEach(function(d,i){
+    if (i % step !== 0 && i !== n-1) return;
+    s += '<text transform="rotate(-38 '+x(i)+' '+(T+ih+10)+')" x="'+x(i)+'" y="'+(T+ih+10)+'" text-anchor="end" font-size="10" fill="'+col("--dim")+'">'+shortLabel(d[0])+'</text>';
+  });
+  document.getElementById("chart1").innerHTML =
+    '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de linha do total mensal">' + s + "</svg>";
+  var note = document.getElementById("chart1-note");
+  if (peak !== null){
+    note.textContent = "Maior total do período exibido: " + fullLabel(pts[peak][0]) + ", com " + fmtNum(totalOf(pts[peak])) + " pessoas. Meses sem registro na fonte aparecem como interrupção na linha.";
+  } else {
+    note.textContent = "Meses sem registro na fonte aparecem como interrupção na linha.";
+  }
+  bindTip("chart1", "tip1", "hit1", pts, function(d){
+    return "<b>" + fullLabel(d[0]) + "</b><br>Total: " +
+      (totalOf(d) === null ? '<span class="tt-dim">sem registro na fonte</span>' : "<b>" + fmtNum(totalOf(d)) + "</b>");
+  });
+}
+function bindTip(containerId, tipId, cls, pts, htmlFn){
+  var wrap = document.getElementById(containerId).parentElement;
+  var tip = document.getElementById(tipId);
+  var hits = wrap.querySelectorAll("." + cls);
+  function show(el){
+    var d = pts[+el.getAttribute("data-i")];
+    tip.innerHTML = htmlFn(d);
+    var wr = wrap.getBoundingClientRect();
+    var er = el.getBoundingClientRect();
+    var cx = er.left + er.width/2 - wr.left;
+    var cy = er.top - wr.top;
+    tip.style.left = Math.max(70, Math.min(wr.width - 70, cx)) + "px";
+    tip.style.top = Math.max(46, cy) + "px";
+    tip.style.opacity = "1";
+  }
+  function hide(){ tip.style.opacity = "0"; }
+  hits.forEach(function(el){
+    el.addEventListener("pointerenter", function(){ show(el); });
+    el.addEventListener("pointerdown", function(){ show(el); });
+    el.addEventListener("pointerleave", hide);
+  });
+  wrap.addEventListener("pointerleave", hide);
+}
+function renderAnnual(){
+  var years = {};
+  DATA.forEach(function(d){
+    var y = d[0].slice(0,4);
+    if (!years[y]) years[y] = [];
+    if (totalOf(d) !== null) years[y].push(d);
+  });
+  var html = "";
+  Object.keys(years).sort().forEach(function(y){
+    var rows = years[y];
+    var avg = rows.reduce(function(a,d){return a+totalOf(d);},0)/rows.length;
+    var peak = rows.reduce(function(a,d){ return totalOf(d) > totalOf(a) ? d : a; }, rows[0]);
+    var low = rows.reduce(function(a,d){ return totalOf(d) < totalOf(a) ? d : a; }, rows[0]);
+    html += "<tr>" +
+      '<th scope="row" class="rowhead">' + y + '<span class="sub2">' + rows.length + (rows.length===1 ? " mês" : " meses") + " com registro</span></th>" +
+      '<td class="num">' + fmtMedia(avg) + "</td>" +
+      '<td class="num">' + fmtNum(totalOf(peak)) + '<span class="cellsub">' + shortLabel(peak[0]) + "</span></td>" +
+      '<td class="num">' + fmtNum(totalOf(low)) + '<span class="cellsub">' + shortLabel(low[0]) + "</span></td>" +
+      "</tr>";
+  });
+  document.getElementById("annual-body").innerHTML = html;
+}
+function renderMonthly(){
+  var pts = filtered().slice().reverse();
+  var title = document.getElementById("monthly-title");
+  title.textContent = "Detalhamento mês a mês" + (currentYear === "all" ? "" : " · " + currentYear);
+  var html = "";
+  pts.forEach(function(d){
+    html += "<tr>" + '<th scope="row" class="rowhead">' + fullLabel(d[0]) + "</th>";
+    for (var k = 1; k < d.length - 1; k++){
+      html += '<td class="num">' + (d[k]===null ? "—" : fmtNum(d[k])) + "</td>";
+    }
+    html += '<td class="num strong">' + (totalOf(d)===null ? '<span class="gap-note">sem registro</span>' : fmtNum(totalOf(d))) + "</td></tr>";
+  });
+  document.getElementById("monthly-body").innerHTML = html;
+}
+function renderAll(){ renderChart1(); renderMonthly(); }
+document.querySelectorAll(".chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    currentYear = chip.getAttribute("data-year");
+    document.querySelectorAll(".chip").forEach(function(c){
+      c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+    });
+    renderAll();
+  });
+});
+if (window.matchMedia){
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  if (mq.addEventListener) mq.addEventListener("change", function(){ renderChart1(); });
+}
+renderAnnual();
+renderAll();
+</script>
+</body>
+</html>
